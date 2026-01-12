@@ -1,50 +1,153 @@
-# Welcome to your Expo app 👋
+# BaseExpo - React Native Expo Template
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Một template Expo React Native được cấu hình sẵn với kiến trúc modular và các công cụ phát triển hiện đại.
 
-## Get started
+## 🚀 Features
 
-1. Install dependencies
+- **Modular Architecture**: Cấu trúc thư mục rõ ràng, dễ bảo trì
+- **TanStack Query**: Quản lý API calls và caching
+- **Zustand**: State management đơn giản và hiệu quả
+- **NativeWind**: Tailwind CSS cho React Native
+- **Custom UI Components**: Button, Input, Text, Card components
+- **Day.js**: Thư viện xử lý ngày tháng nhẹ
+- **TypeScript**: Type safety
+- **ESLint + Prettier**: Code formatting và linting
+- **Commitlint**: Conventional commits
+- **Husky**: Git hooks
 
+## 📁 Project Structure
+
+```
+src/
+├── api/              # API calls và React Query hooks
+├── components/       # Reusable components
+│   └── ui/          # Custom UI components
+├── config/          # App configuration
+├── constants/       # App constants
+├── hooks/           # Custom hooks
+├── providers/       # Context providers
+├── services/        # Business logic services
+├── store/           # Zustand stores
+├── types/           # TypeScript type definitions
+└── utils/           # Utility functions
+```
+
+## 🛠 Installation
+
+1. Clone the repository
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. Copy environment variables:
    ```bash
-   npx expo start
+   cp .env.example .env
    ```
 
-In the output, you'll find options to open the app in a
+4. Start the development server:
+   ```bash
+   npm start
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📱 Available Scripts
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `npm start` - Start Expo development server
+- `npm run android` - Run on Android
+- `npm run ios` - Run on iOS
+- `npm run web` - Run on web
+- `npm run lint` - Run ESLint
+- `npm run lint:fix` - Fix ESLint errors
+- `npm run format` - Format code with Prettier
+- `npm run type-check` - Run TypeScript type checking
 
-## Get a fresh project
+## 🎨 Custom Components
 
-When you're ready, run:
+### Button
+```tsx
+import { Button } from '@/src/components/ui';
 
-```bash
-npm run reset-project
+<Button
+  title="Click me"
+  variant="primary"
+  size="md"
+  onPress={() => console.log('Pressed')}
+/>
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Input
+```tsx
+import { Input } from '@/src/components/ui';
 
-## Learn more
+<Input
+  label="Email"
+  placeholder="Enter email"
+  leftIcon={<Icon name="email" />}
+/>
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### Text
+```tsx
+import { Text } from '@/src/components/ui';
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+<Text variant="h1" weight="bold" color="primary">
+  Hello World
+</Text>
+```
 
-## Join the community
+## 🔧 Configuration
 
-Join our community of developers creating universal apps.
+### API Configuration
+Edit `src/config/api.ts` to configure your API base URL and interceptors.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### State Management
+Use Zustand stores in `src/store/` for global state management.
+
+### Styling
+Use NativeWind classes for styling. Configure Tailwind in `tailwind.config.js`.
+
+## 📚 Usage Examples
+
+### API Calls with TanStack Query
+```tsx
+import { useLogin } from '@/src/api/auth';
+
+const LoginScreen = () => {
+  const loginMutation = useLogin();
+  
+  const handleLogin = () => {
+    loginMutation.mutate({
+      email: 'user@example.com',
+      password: 'password'
+    });
+  };
+};
+```
+
+### State Management with Zustand
+```tsx
+import { useAuthStore } from '@/src/store/auth';
+
+const Profile = () => {
+  const { user, logout } = useAuthStore();
+  
+  return (
+    <View>
+      <Text>Welcome {user?.name}</Text>
+      <Button title="Logout" onPress={logout} />
+    </View>
+  );
+};
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'feat: add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.

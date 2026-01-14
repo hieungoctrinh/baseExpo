@@ -27,6 +27,18 @@ export const Colors = {
   },
 };
 
+export const colorGeneral = {
+  error: 'rgb(255, 59, 48)',
+  primary: '#0070f4',
+  secondary: '#00BFFF',
+  white0: '#FFFFFF',
+  gray1: '#F5F5F5',
+  black: '#000000',
+  green: '#34C759',
+  orange2: '#FF9500',
+  red0: '#FF3B30',
+};
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */

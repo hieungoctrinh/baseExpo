@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { apiClient } from '../config/api';
+import { useAuthStore } from '../store/auth';
 import { ApiResponse } from '../types';
 
 interface LoginRequest {
@@ -18,9 +19,11 @@ interface RegisterRequest {
     password: string;
 }
 
+
 // API functions
 const authApi = {
     login: async (data: LoginRequest): Promise<ApiResponse<LoginResponse>> => {
+        // Real API call (uncomment when ready)
         const response = await apiClient.post('/user/session', data);
         return response.data;
     },
@@ -40,11 +43,15 @@ const authApi = {
 export const useLogin = () => {
     return useMutation({
         mutationFn: authApi.login,
-        onSuccess: data => {
+        onSuccess: (data) => {
             // Handle successful login
             console.log('Login successful:', data);
-            // You can store token here if needed
-            // AsyncStorage.setItem('token', data.data.token);
+            // Store in auth store
+            if (data.status && data.data) {
+                const { login } = useAuthStore.getState();
+                login(data.data.token);
+                console.log('Token saved to store:', data.data.token);
+            }
         },
         onError: error => {
             // Handle login error
@@ -58,6 +65,9 @@ export const useLogout = () => {
         mutationFn: authApi.logout,
         onSuccess: () => {
             console.log('Logout successful');
+            // Clear auth store
+            const { logout } = useAuthStore.getState();
+            logout();
         },
     });
 };

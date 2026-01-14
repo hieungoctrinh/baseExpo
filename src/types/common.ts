@@ -4,7 +4,7 @@ export interface BaseEntity {
   updatedAt: string;
 }
 
-export interface User extends BaseEntity {
+export interface BaseEntity {
   email: string;
   full_name: string;
   avatar?: string;

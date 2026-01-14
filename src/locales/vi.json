@@ -1,0 +1,61 @@
+{
+  "common": {
+    "login": "Đăng nhập",
+    "logout": "Đăng xuất",
+    "register": "Đăng ký",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "save": "Lưu",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "success": "Thành công",
+    "warning": "Cảnh báo",
+    "info": "Thông tin",
+    "common": "Chung"
+  },
+  "auth": {
+    "title": "Đăng nhập",
+    "subtitle": "Nhập số điện thoại và mật khẩu để đăng nhập",
+    "phoneNumber": "Số điện thoại",
+    "phoneNumberPlaceholder": "Nhập số điện thoại",
+    "password": "Mật khẩu",
+    "passwordPlaceholder": "Nhập mật khẩu",
+    "loginButton": "Đăng nhập",
+    "loggingIn": "Đang đăng nhập...",
+    "loginSuccess": "Đăng nhập thành công!",
+    "loginFailed": "Đăng nhập thất bại",
+    "loginError": "Lỗi đăng nhập",
+    "welcomeMessage": "Chào mừng {{name}}",
+    "checkCredentials": "Vui lòng kiểm tra lại thông tin",
+    "networkError": "Có lỗi xảy ra, vui lòng thử lại",
+    "welcome": "Xin chào !"
+  },
+  "validation": {
+    "phoneRequired": "Số điện thoại là bắt buộc",
+    "phoneInvalid": "Số điện thoại không hợp lệ (10-11 số)",
+    "passwordRequired": "Mật khẩu là bắt buộc",
+    "passwordMinLength": "Mật khẩu phải có ít nhất 6 ký tự",
+    "validationErrors": "Lỗi validation:"
+  },
+  "demo": {
+    "testInfo": "🧪 Thông tin test",
+    "testDescription": "Sử dụng thông tin sau để test đăng nhập:",
+    "testPhone": "SĐT:",
+    "testPassword": "Mật khẩu:",
+    "mockApiNote": "* Hiện tại đang sử dụng mock API để test"
+  },
+  "form": {
+    "currentFormInfo": "Thông tin form hiện tại",
+    "phoneValue": "Số điện thoại: {{value}}",
+    "passwordValue": "Mật khẩu: {{value}}",
+    "notEntered": "Chưa nhập",
+    "hidden": "••••••••"
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "vietnamese": "Tiếng Việt",
+    "english": "English"
+  }
+}

@@ -9,10 +9,10 @@ interface User {
 }
 
 interface AuthState {
-  token: string | null;
+  accessToken: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (token: string) => void;
+  login: (accessToken: string) => void;
   logout: () => void;
   setLoading: (loading: boolean) => void;
 }
@@ -20,18 +20,18 @@ interface AuthState {
 export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
-      token: null,
+      accessToken: null,
       isAuthenticated: false,
       isLoading: false,
-      login: (token) =>
+      login: (accessToken) =>
         set({
-          token,
+          accessToken,
           isAuthenticated: true,
           isLoading: false,
         }),
       logout: () =>
         set({
-          token: null,
+          accessToken: null,
           isAuthenticated: false,
           isLoading: false,
         }),

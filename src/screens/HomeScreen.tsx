@@ -8,7 +8,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 export default function HomeScreen() {
-  const token = useAuthStore(state => state.token);
+  const token = useAuthStore(state => state.accessToken);
   const logout = useAuthStore(state => state.logout);
   const { modalState, showConfirm } = useModalConfirm();
 
@@ -41,14 +41,12 @@ export default function HomeScreen() {
           </TouchableOpacity>
         }
       />
-      {/* <View className="flex-1 justify-center items-center">
-        <Text>Home Screen</Text>
-        <Text>Token: {token}</Text>
-      </View> */}
 
       <WebView
         style={{ flex: 1 }}
-        source={{ uri: 'https://www.youtube.com/' }}
+        source={{
+          uri: `https://admin-taumi.wowup.asia/login?token_refer=${token}`,
+        }}
       />
 
       <ModalConfirm

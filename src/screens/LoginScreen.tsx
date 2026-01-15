@@ -24,7 +24,7 @@ import Toast from 'react-native-toast-message';
 const { height: screenHeight } = Dimensions.get('window');
 
 interface LoginForm {
-  phone_number: string;
+  email: string;
   password: string;
 }
 
@@ -34,10 +34,10 @@ export default function LoginScreen() {
 
   const validateForm = (values: LoginForm) => {
     const errors: Record<string, string> = {};
-    if (!values.phone_number) {
-      errors.phone_number = t('validation.phoneRequired');
-    } else if (!/^[0-9]{10,11}$/.test(values.phone_number)) {
-      errors.phone_number = t('validation.phoneInvalid');
+    if (!values.email) {
+      errors.email = t('validation.phoneRequired');
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) {
+      errors.email = t('validation.phoneInvalid');
     }
     if (!values.password) {
       errors.password = t('validation.passwordRequired');
@@ -50,12 +50,12 @@ export default function LoginScreen() {
   const handleLogin = async (values: LoginForm) => {
     try {
       const result = await loginMutation.mutateAsync(values);
-      if (result.success || result.status) {
+      if (result) {
         Toast.show({
           type: 'success',
           text1: t('auth.loginSuccess'),
           text2: t('auth.welcomeMessage', {
-            name: result.data?.full_name || t('common.info'),
+            name: result.data?.email || t('common.info'),
           }),
         });
         router.replace('/home');
@@ -63,7 +63,6 @@ export default function LoginScreen() {
         Toast.show({
           type: 'error',
           text1: t('auth.loginFailed'),
-          text2: result.message || t('auth.checkCredentials'),
         });
       }
     } catch (error: any) {
@@ -77,7 +76,7 @@ export default function LoginScreen() {
 
   const { values, errors, handleSubmit, getFieldProps, isSubmitting } =
     useForm<LoginForm>({
-      initialValues: { phone_number: '', password: '' },
+      initialValues: { email: '', password: '' },
       validate: validateForm,
       onSubmit: handleLogin,
     });
@@ -136,12 +135,10 @@ export default function LoginScreen() {
               <AppTextInput
                 label={t('auth.phoneNumber')}
                 placeholder={t('auth.phoneNumberPlaceholder')}
-                keyboardType="phone-pad"
+                keyboardType="email-address"
                 leftIcon="call-outline"
-                variant="outlined"
-                size="large"
-                className="rounded-2xl border-gray-200 h-14"
-                {...getField('phone_number')}
+                className="rounded-2xl border-gray-200"
+                {...getField('email')}
               />
 
               <View className="mb-4">
@@ -151,9 +148,7 @@ export default function LoginScreen() {
                   leftIcon="lock-closed-outline"
                   secureTextEntry
                   showPasswordToggle
-                  variant="outlined"
-                  size="large"
-                  className="rounded-2xl border-gray-200 h-14"
+                  className="rounded-2xl border-gray-200"
                   {...getField('password')}
                 />
               </View>

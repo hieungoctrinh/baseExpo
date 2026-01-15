@@ -4,13 +4,13 @@ import { useAuthStore } from '../store/auth';
 import { ApiResponse } from '../types';
 
 interface LoginRequest {
-    phone_number: string;
+    email: string;
     password: string;
 }
 
 interface LoginResponse {
-    full_name: string;
-    token: string;
+    email: string;
+    accessToken: string;
 }
 
 interface RegisterRequest {
@@ -24,7 +24,7 @@ interface RegisterRequest {
 const authApi = {
     login: async (data: LoginRequest): Promise<ApiResponse<LoginResponse>> => {
         // Real API call (uncomment when ready)
-        const response = await apiClient.post('/user/session', data);
+        const response = await apiClient.post('/api/admin/login', data);
         return response.data;
     },
 
@@ -43,18 +43,16 @@ const authApi = {
 export const useLogin = () => {
     return useMutation({
         mutationFn: authApi.login,
-        onSuccess: (data) => {
-            // Handle successful login
+        onSuccess: (data: any) => { 
             console.log('Login successful:', data);
-            // Store in auth store
-            if (data.status && data.data) {
+            
+            if (data && data.accessToken) {
                 const { login } = useAuthStore.getState();
-                login(data.data.token);
-                console.log('Token saved to store:', data.data.token);
+            
+                login(data.accessToken); 
             }
         },
         onError: error => {
-            // Handle login error
             console.error('Login failed:', error);
         },
     });

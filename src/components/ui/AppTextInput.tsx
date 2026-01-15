@@ -1,54 +1,43 @@
 import { Ionicons } from '@expo/vector-icons';
 import React, { forwardRef, useState } from 'react';
 import {
-    TextInput,
-    TextInputProps,
-    TextStyle,
-    TouchableOpacity,
-    View,
-    ViewStyle,
+  Platform,
+  TextInput,
+  TextInputProps,
+  TextStyle,
+  TouchableOpacity,
+  View,
+  ViewStyle,
 } from 'react-native';
 import AppText from './AppText';
 
 interface AppTextInputProps extends TextInputProps {
   label?: string;
-  placeholder?: string;
   error?: string;
   leftIcon?: keyof typeof Ionicons.glyphMap;
   rightIcon?: keyof typeof Ionicons.glyphMap;
   onRightIconPress?: () => void;
-  containerStyle?: ViewStyle;
-  inputStyle?: TextStyle;
-  labelStyle?: TextStyle;
-  errorStyle?: TextStyle;
   showPasswordToggle?: boolean;
   required?: boolean;
   disabled?: boolean;
-  variant?: 'default' | 'outlined' | 'filled';
-  size?: 'small' | 'medium' | 'large';
-  className?: string;
+  containerStyle?: ViewStyle;
+  inputStyle?: TextStyle;
 }
 
 const AppTextInput = forwardRef<TextInput, AppTextInputProps>(
   (
     {
       label,
-      placeholder,
       error,
       leftIcon,
       rightIcon,
       onRightIconPress,
+      showPasswordToggle,
+      required,
+      disabled,
       containerStyle,
       inputStyle,
-      labelStyle,
-      errorStyle,
-      showPasswordToggle = false,
-      required = false,
-      disabled = false,
-      variant = 'default',
-      size = 'medium',
       secureTextEntry,
-      className = '',
       ...props
     },
     ref
@@ -56,152 +45,88 @@ const AppTextInput = forwardRef<TextInput, AppTextInputProps>(
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
 
-    const togglePasswordVisibility = () => {
-      setIsPasswordVisible(!isPasswordVisible);
-    };
-
-    const getRightIcon = () => {
-      if (showPasswordToggle && secureTextEntry) {
-        return isPasswordVisible ? 'eye-off' : 'eye';
-      }
-      return rightIcon;
-    };
-
-    const handleRightIconPress = () => {
-      if (showPasswordToggle && secureTextEntry) {
-        togglePasswordVisibility();
-      } else if (onRightIconPress) {
-        onRightIconPress();
-      }
-    };
-
-    // Get container classes based on variant and state
-    const getContainerClasses = () => {
-      let baseClasses = 'flex-row items-center rounded-lg px-3';
-      
-      if (variant === 'outlined') {
-        baseClasses += ' border bg-white';
-        if (isFocused) {
-          baseClasses += ' border-2 border-blue-500';
-        } else if (error) {
-          baseClasses += ' border-red-500';
-        } else {
-          baseClasses += ' border-gray-300';
-        }
-      } else if (variant === 'filled') {
-        baseClasses += ' border-0';
-        if (isFocused) {
-          baseClasses += ' bg-gray-200';
-        } else if (error) {
-          baseClasses += ' bg-red-50';
-        } else {
-          baseClasses += ' bg-gray-100';
-        }
-      } else {
-        // default variant
-        baseClasses += ' border-b-2 bg-transparent';
-        if (isFocused) {
-          baseClasses += ' border-blue-500';
-        } else if (error) {
-          baseClasses += ' border-red-500';
-        } else {
-          baseClasses += ' border-gray-200';
-        }
-      }
-
-      if (disabled) {
-        baseClasses += ' bg-gray-50 opacity-60';
-      }
-
-      // Add custom className
-      if (className) {
-        baseClasses += ` ${className}`;
-      }
-
-      return baseClasses;
-    };
-
-    // Get input classes based on size
-    const getInputClasses = () => {
-      let baseClasses = 'flex-1 text-gray-900';
-      
-      if (size === 'small') {
-        baseClasses += ' py-2 text-sm';
-      } else if (size === 'large') {
-        baseClasses += ' py-4 text-lg';
-      } else {
-        baseClasses += ' py-3 text-base';
-      }
-
-      if (disabled) {
-        baseClasses += ' text-gray-400';
-      }
-
-      return baseClasses;
-    };
-
-    const getIconColor = () => {
-      if (disabled) return '#9ca3af';
-      if (isFocused) return '#3b82f6';
-      return '#6b7280';
-    };
+    const isPassword = showPasswordToggle && secureTextEntry;
 
     return (
-      <View className="mb-4">
-        {/* Label */}
+      <View className="mb-4 w-full">
+        {/* Label Section */}
         {label && (
-          <View className="mb-2">
-            <AppText className={`text-sm font-medium text-gray-700 ${labelStyle ? '' : ''}`} style={labelStyle}>
-              {label}
-              {required && <AppText className="text-red-500"> *</AppText>}
-            </AppText>
-          </View>
+          <AppText className="mb-2 text-sm font-medium text-gray-700">
+            {label}
+            {required && <AppText className="text-red-500"> *</AppText>}
+          </AppText>
         )}
 
-        {/* Input Container */}
-        <View className={getContainerClasses()} style={containerStyle}>
-          {/* Left Icon */}
+        {/* Input Wrapper */}
+        <View
+          style={[
+            {
+              flexDirection: 'row',
+              alignItems: 'center',
+              borderWidth: 1,
+              borderRadius: 12,
+              paddingHorizontal: 12,
+              backgroundColor: disabled ? '#F3F4F6' : 'white',
+              borderColor: error
+                ? '#EF4444'
+                : isFocused
+                  ? '#3B82F6'
+                  : '#E5E7EB',
+              // Thay vì h-14, dùng minHeight để nội dung tự co giãn nếu font quá lớn
+              minHeight: 56,
+            },
+            containerStyle,
+          ]}
+        >
           {leftIcon && (
-            <View className="mr-3">
-              <Ionicons 
-                name={leftIcon} 
-                size={20} 
-                color={getIconColor()} 
-              />
-            </View>
+            <Ionicons
+              name={leftIcon}
+              size={20}
+              color={isFocused ? '#3B82F6' : '#9CA3AF'}
+              style={{ marginRight: 10 }}
+            />
           )}
 
-          {/* Text Input */}
           <TextInput
             ref={ref}
-            className={getInputClasses()}
-            style={inputStyle}
-            placeholder={placeholder}
-            placeholderTextColor="#9ca3af"
-            secureTextEntry={showPasswordToggle ? !isPasswordVisible : secureTextEntry}
+            style={[
+              {
+                flex: 1,
+                fontSize: 16,
+                color: '#111827',
+                paddingVertical: Platform.OS === 'ios' ? 12 : 8,
+                textAlignVertical: 'center',
+                includeFontPadding: false,
+              },
+              inputStyle,
+            ]}
+            placeholderTextColor="#9CA3AF"
+            secureTextEntry={isPassword ? !isPasswordVisible : secureTextEntry}
             editable={!disabled}
-            onFocus={(e) => {
-              setIsFocused(true);
-              props.onFocus?.(e);
-            }}
-            onBlur={(e) => {
-              setIsFocused(false);
-              props.onBlur?.(e);
-            }}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             {...props}
           />
 
-          {/* Right Icon */}
-          {getRightIcon() && (
+          {(isPassword || rightIcon) && (
             <TouchableOpacity
-              className="ml-3 p-1"
-              onPress={handleRightIconPress}
-              disabled={disabled}
+              onPress={() =>
+                isPassword
+                  ? setIsPasswordVisible(!isPasswordVisible)
+                  : onRightIconPress?.()
+              }
+              style={{ padding: 4, marginLeft: 10 }}
             >
-              <Ionicons 
-                name={getRightIcon()!} 
-                size={20} 
-                color={getIconColor()} 
+              <Ionicons
+                name={
+                  isPassword
+                    ? isPasswordVisible
+                      ? 'eye-off'
+                      : 'eye'
+                    : rightIcon!
+                }
+                size={20}
+                color="#9CA3AF"
               />
             </TouchableOpacity>
           )}
@@ -209,18 +134,14 @@ const AppTextInput = forwardRef<TextInput, AppTextInputProps>(
 
         {/* Error Message */}
         {error && (
-          <View className="flex-row items-center mt-1.5">
-            <Ionicons name="alert-circle" size={16} color="#ef4444" />
-            <AppText className={`text-xs text-red-500 ml-1 ${errorStyle ? '' : ''}`} style={errorStyle}>
-              {error}
-            </AppText>
+          <View className="flex-row items-center mt-1">
+            <Ionicons name="alert-circle" size={14} color="#EF4444" />
+            <AppText className="text-xs text-red-500 ml-1">{error}</AppText>
           </View>
         )}
       </View>
     );
   }
 );
-
-AppTextInput.displayName = 'AppTextInput';
 
 export default AppTextInput;

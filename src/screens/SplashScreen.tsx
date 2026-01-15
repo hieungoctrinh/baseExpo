@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { ImageBackground, View } from 'react-native';
 
 export default function SplashScreen() {
-  const token = useAuthStore(state => state.token);
+  const token = useAuthStore(state => state.accessToken);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -18,7 +18,7 @@ export default function SplashScreen() {
 
     return () => clearTimeout(timer);
   }, [token]);
-  
+
   return (
     <ImageBackground
       className="flex-1 items-center justify-center bg-white"

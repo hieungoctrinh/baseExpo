@@ -1,5 +1,5 @@
-import axios from 'axios';
 import { useAuthStore } from '@/store/auth';
+import axios from 'axios';
 
 // API Configuration
 export const API_CONFIG = {
@@ -21,7 +21,7 @@ export const apiClient = axios.create({
 apiClient.interceptors.request.use(
   config => {
     // Add auth token if available
-    const token = useAuthStore.getState().token;
+    const token = useAuthStore.getState().accessToken;
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

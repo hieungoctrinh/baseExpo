@@ -1,15 +1,16 @@
 import { useMutation } from '@tanstack/react-query';
 import { apiClient } from '../config/api';
+import { useAuthStore } from '../store/auth';
 import { ApiResponse } from '../types';
 
 interface LoginRequest {
-    phone_number: string;
+    email: string;
     password: string;
 }
 
 interface LoginResponse {
-    full_name: string;
-    token: string;
+    email: string;
+    accessToken: string;
 }
 
 interface RegisterRequest {
@@ -18,15 +19,17 @@ interface RegisterRequest {
     password: string;
 }
 
+
 // API functions
 const authApi = {
     login: async (data: LoginRequest): Promise<ApiResponse<LoginResponse>> => {
-        const response = await apiClient.post('/user/session', data);
+        // Real API call (uncomment when ready)
+        const response = await apiClient.post('/api/admin/login', data);
         return response.data;
     },
 
     logout: async (): Promise<ApiResponse<null>> => {
-        const response = await apiClient.post('/auth/logout');
+        const response = await apiClient.post('/api/admin/logout');
         return response.data;
     },
 
@@ -40,14 +43,16 @@ const authApi = {
 export const useLogin = () => {
     return useMutation({
         mutationFn: authApi.login,
-        onSuccess: data => {
-            // Handle successful login
+        onSuccess: (data: any) => {
             console.log('Login successful:', data);
-            // You can store token here if needed
-            // AsyncStorage.setItem('token', data.data.token);
+
+            if (data && data.accessToken) {
+                const { login } = useAuthStore.getState();
+
+                login(data.accessToken);
+            }
         },
         onError: error => {
-            // Handle login error
             console.error('Login failed:', error);
         },
     });
@@ -58,6 +63,9 @@ export const useLogout = () => {
         mutationFn: authApi.logout,
         onSuccess: () => {
             console.log('Logout successful');
+            // Clear auth store
+            const { logout } = useAuthStore.getState();
+            logout();
         },
     });
 };

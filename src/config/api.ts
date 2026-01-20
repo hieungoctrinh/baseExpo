@@ -1,9 +1,10 @@
 import axios from 'axios';
+import { EXPO_PUBLIC_API_URL } from '../constants/auth';
 import { useAuthStore } from '../store/auth';
 
 // API Configuration
 export const API_CONFIG = {
-  BASE_URL: process.env.EXPO_PUBLIC_API_URL || 'https://api.example.com',
+  BASE_URL: EXPO_PUBLIC_API_URL || 'https://api.example.com',
   TIMEOUT: 10000,
   RETRY_ATTEMPTS: 3,
 };

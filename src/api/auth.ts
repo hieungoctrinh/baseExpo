@@ -2,28 +2,12 @@ import { useMutation } from '@tanstack/react-query';
 import { apiClient } from '../config/api';
 import { useAuthStore } from '../store/auth';
 import { ApiResponse } from '../types';
-
-interface LoginRequest {
-    email: string;
-    password: string;
-}
-
-interface LoginResponse {
-    email: string;
-    accessToken: string;
-}
-
-interface RegisterRequest {
-    name: string;
-    email: string;
-    password: string;
-}
+import { LoginRequest, LoginResponse } from '../types/auth';
 
 
 // API functions
 const authApi = {
     login: async (data: LoginRequest): Promise<ApiResponse<LoginResponse>> => {
-        // Real API call (uncomment when ready)
         const response = await apiClient.post('/api/admin/login', data);
         return response.data;
     },

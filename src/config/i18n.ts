@@ -4,6 +4,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 // Import translation files
+import de from '../locales/de.json';
 import en from '../locales/en.json';
 import vi from '../locales/vi.json';
 
@@ -24,7 +25,7 @@ const LANGUAGE_DETECTOR = {
             const deviceLocale = locales[0]?.languageCode || 'en';
 
             // Check if we support the device language
-            const supportedLanguages = ['en', 'vi'];
+            const supportedLanguages = ['en', 'vi', 'de'];
             const detectedLanguage = supportedLanguages.includes(deviceLocale)
                 ? deviceLocale
                 : 'en'; // Default to English
@@ -53,6 +54,7 @@ i18n
         resources: {
             en: { translation: en },
             vi: { translation: vi },
+            de: { translation: de },
         },
         fallbackLng: 'en',
         debug: __DEV__,

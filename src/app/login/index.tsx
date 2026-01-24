@@ -38,7 +38,7 @@ export default function LoginScreen() {
     }
     if (!values.password) {
       errors.password = t('validation.passwordRequired');
-    } else if (values.password.length < 6) {
+    } else if (values.password.length < 8) {
       errors.password = t('validation.passwordMinLength');
     }
     return errors;
@@ -51,9 +51,6 @@ export default function LoginScreen() {
         Toast.show({
           type: 'success',
           text1: t('auth.loginSuccess'),
-          text2: t('auth.welcomeMessage', {
-            name: result.data?.email || t('common.info'),
-          }),
         });
         router.replace('/home');
       } else {
@@ -66,7 +63,7 @@ export default function LoginScreen() {
       Toast.show({
         type: 'error',
         text1: t('auth.loginError'),
-        text2: error?.response?.data?.message || t('auth.networkError'),
+        text2: t('auth.error'),
       });
     }
   };
@@ -93,9 +90,7 @@ export default function LoginScreen() {
       <StatusBar barStyle="light-content" />
 
       <ImageBackground
-        source={{
-          uri: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=800',
-        }}
+        source={require('../../assets/images/theme.jpeg')}
         style={{ height: screenHeight * 0.3 }}
       >
         <View className="flex-1 bg-black/40 px-8 pt-[60px]">

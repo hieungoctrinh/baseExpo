@@ -13,7 +13,8 @@
     "success": "Success",
     "warning": "Warning",
     "info": "Information",
-    "common": "Common"
+    "common": "Common",
+    "apply": "Apply"
   },
   "auth": {
     "title": "Login",
@@ -30,7 +31,8 @@
     "welcomeMessage": "Welcome {{name}}",
     "checkCredentials": "Please check your credentials",
     "networkError": "An error occurred, please try again",
-    "welcome": "Welcome !"
+    "welcome": "Welcome !",
+    "error": "Incorrect account or password"
   },
   "validation": {
     "emailRequired": "Email is required",
@@ -56,7 +58,8 @@
     "logoutMessage": "Are you sure you want to logout?",
     "logout": "Logout",
     "cancel": "Cancel",
-    "logoutSuccess": "Logout successful!"
+    "logoutSuccess": "Logout successful!",
+     "error": "Error"
   },
   "homeScreen": {
     "title": "Home"

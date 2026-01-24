@@ -13,7 +13,8 @@
     "success": "Thành công",
     "warning": "Cảnh báo",
     "info": "Thông tin",
-    "common": "Chung"
+    "common": "Chung",
+    "apply": "Áp dụng"
   },
   "auth": {
     "title": "Đăng nhập",
@@ -30,14 +31,16 @@
     "welcomeMessage": "Chào mừng {{name}}",
     "checkCredentials": "Vui lòng kiểm tra lại thông tin",
     "networkError": "Có lỗi xảy ra, vui lòng thử lại",
-    "welcome": "Xin chào !"
+    "welcome": "Xin chào !",
+    "error": "Tài khoản hoặc mật khẩu không đúng"
   },
   "validation": {
     "emailRequired": "Email là bắt buộc",
     "emailInvalid": "Email không hợp lệ",
     "passwordRequired": "Mật khẩu là bắt buộc",
-    "passwordMinLength": "Mật khẩu phải có ít nhất 6 ký tự",
+    "passwordMinLength": "Mật khẩu phải có ít nhất 8 ký tự",
     "validationErrors": "Lỗi validation:"
+    
   },
   "form": {
     "currentFormInfo": "Thông tin form hiện tại",
@@ -55,7 +58,9 @@
     "title": "Đăng xuất",
     "logoutMessage": "Bạn có chắc chắn muốn đăng xuất không?",
     "logout": "Đăng xuất",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "logoutSuccess": "Đăng xuất thành công",
+    "error": "Lỗi"
   },
   "homeScreen": {
     "title": "Trang chính"

@@ -1,15 +1,18 @@
 import AppLoading from '@/src/components/AppLoading';
 import { useAuthStore } from '@/src/store/auth';
 import { router } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { ImageBackground, View } from 'react-native';
 
-export default function SplashScreen() {
+export default function SplashScreenComponent() {
   const token = useAuthStore(state => state.accessToken);
   console.log(token);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const timer = setTimeout(async () => {
+      await SplashScreen.hideAsync();
+      
       if (token) {
         router.replace('/home');
       } else {
@@ -23,8 +26,8 @@ export default function SplashScreen() {
   return (
     <ImageBackground
       className="flex-1 items-center justify-center bg-white"
-      resizeMode="cover"
-      source={require('../../assets/images/splash.jpg')}
+      resizeMode="contain"
+      source={require('../../assets/images/taumi.jpg')}
     >
       <View>
         <AppLoading />

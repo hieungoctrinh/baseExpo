@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 
-export type SupportedLanguage = 'en' | 'vi';
+export type SupportedLanguage = 'en' | 'vi' | 'de';
 
 export const useLanguage = () => {
     const { i18n, t } = useTranslation();
@@ -23,12 +23,14 @@ export const useLanguage = () => {
                 return 'Tiếng Việt';
             case 'en':
                 return 'English';
+            case 'de':
+                return 'Deutsch';
             default:
                 return 'English';
         }
     };
 
-    const supportedLanguages: SupportedLanguage[] = ['en', 'vi'];
+    const supportedLanguages: SupportedLanguage[] = ['en', 'vi', 'de'];
 
     return {
         currentLanguage,

@@ -12,8 +12,8 @@ const authApi = {
         return response.data;
     },
 
-    logout: async (): Promise<ApiResponse<null>> => {
-        const response = await apiClient.post('/api/admin/logout');
+    logout: async (playerId?: string): Promise<ApiResponse<null>> => {
+        const response = await apiClient.delete(`/api/admin/onesignal/${playerId}`);
         return response.data;
     },
 
@@ -44,9 +44,9 @@ export const useLogin = () => {
 
 export const useLogout = () => {
     return useMutation({
-        mutationFn: authApi.logout,
+        mutationFn: (playerId?: string) => authApi.logout(playerId),
         onSuccess: () => {
-            console.log('Logout successful');
+            console.log('Logout API successful');
             // Clear auth store
             const { logout } = useAuthStore.getState();
             logout();
